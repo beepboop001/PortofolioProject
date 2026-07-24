@@ -2,7 +2,7 @@
 A brief description of what this project does and who it's for
 
 ## Authors
-- Alexandra Danciu [@DanciuA004](https://www.github.com/DanciuA004)  
+- Alexandra [@DanciuA004](https://www.github.com/DanciuA004)  
 - Sofia [@beepboop001](https://www.github.com/beepboop001)  
 
 ## Features
@@ -10,8 +10,11 @@ A brief description of what this project does and who it's for
 - Something else
 
 ## Development Tools
-- GitHub
-- Maven
+- Discord: communication, documentation and planning
+- GitHub: version conrol and backups of project
+- Node.js: JavaScript runtime environment used to create and run the React program
+- React: JavaScript library used to build the frontend
+- Vite: web development build tool used for instant server start and quick updates
 
 ## Documentation
 [Documentation](https://linktodocumentation)
