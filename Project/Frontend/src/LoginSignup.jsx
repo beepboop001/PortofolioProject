@@ -54,11 +54,7 @@ export default function LoginSignup() {
                                 <input
                                     type="text"
                                     id="loginUsernameInput"
-
-                                    // Controlled input value
                                     value={loginUsername}
-
-                                    // Update the username state whenever the user types
                                     onChange={(e) =>
                                         setLoginUsername(e.target.value)
                                     }
@@ -74,11 +70,7 @@ export default function LoginSignup() {
                                 <input
                                     type="password"
                                     id="loginPasswordInput"
-
-                                    // Controlled input value
                                     value={loginPassword}
-
-                                    // Update the password state whenever the user types
                                     onChange={(e) =>
                                         setLoginPassword(e.target.value)
                                     }
@@ -89,11 +81,7 @@ export default function LoginSignup() {
                             <div id="loginButtonRow">
                                 <button
                                     type="button"
-
-                                    // Prevents form submission
                                     id="loginButton"
-
-                                    // Calls handleLogin() when clicked
                                     onClick={handleLogin}
                                 >
                                     Button
@@ -151,8 +139,6 @@ export default function LoginSignup() {
                         <div id="signupButtonRow">
                             <button
                                 type="button"
-
-                                // Calls the placeholder signup function
                                 id="signupButton"
                                 onClick={handleSignin}
                             >
