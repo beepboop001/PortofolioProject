@@ -1,77 +1,168 @@
-import './LoginSignup.css'
+// Import the stylesheet for this page
+import './LoginSignup.css';
+
+// Import React's useState hook for storing component state
 import { useState } from "react";
 
-
+// Export this component so it can be used in other files
 export default function LoginSignup() {
-	const [loginUsername, setLoginUsername] = useState("");
-	const [loginPassword, setLoginPassword] = useState("");
 
-	const handleLogin =()=>{console.log(loginUsername,loginPassword)};
-	const handleSignin=()=>{};
+    // State variable for the username entered in the login form
+    const [loginUsername, setLoginUsername] = useState("");
 
+    // State variable for the password entered in the login form
+    const [loginPassword, setLoginPassword] = useState("");
 
+    // Runs when the Login button is clicked
+    // Currently just prints the entered username and password to the console
+    const handleLogin = () => {
+        console.log(loginUsername, loginPassword);
+    };
 
-  return (
-    <>
-      <h1 id="welcomeTitle">Welcome to &lt;app&gt;</h1>
-      <div id="authContainer">
-        <div className="gjs-grid-row" id="authGrid">
+    // Placeholder function for the Sign-up button
+    // This will eventually contain the sign-up logic
+    const handleSignin = () => {};
 
-          <div className="gjs-grid-column" id="loginColumn">
-            <div id="loginHeader"><b><u id="loginHeaderText">Log-in</u></b></div>
+    return (
+        <>
+            {/* Main page heading */}
+            <h1 id="welcomeTitle">Welcome to &lt;app&gt;</h1>
 
-            <form method="get" id="loginForm">
-              <div id="loginUsernameRow">
-                <label id="loginUsernameLabel">Username: </label>
-                <input
-                	type="text"
-                	id="loginUsernameInput"
-                	value={loginUsername}
-                	onChange={(e) => setLoginUsername(e.target.value)} />
-              </div>
+            {/* Container for both login and signup sections */}
+            <div id="authContainer">
 
-              <div id="loginPasswordRow">
-                <label id="loginPasswordLabel">Password: </label>
-                <input
-                	type="password"
-                	id="loginPasswordInput"
-                	value={loginPassword}
-                	onChange={(e) => setLoginPassword(e.target.value)} />
-              </div>
+                {/* Grid layout containing two columns */}
+                <div className="gjs-grid-row" id="authGrid">
 
-              <div id="loginButtonRow">
-                <button type="button" id="loginButton" onClick={handleLogin}>Button</button>
-              </div>
-            </form>
+                    {/* ---------------- Login Section ---------------- */}
+                    <div className="gjs-grid-column" id="loginColumn">
 
-          </div>
+                        {/* Login heading */}
+                        <div id="loginHeader">
+                            <b><u id="loginHeaderText">Log-in</u></b>
+                        </div>
 
-          <div className="gjs-grid-column" id="signupColumn">
-            <div id="signupHeader"><b><u>Sign-in</u></b></div>
+                        {/* Login form */}
+                        <form method="get" id="loginForm">
 
-            <form method="get" id="signupForm">
-              <div id="signupUsernameRow">
-                <label id="signupUsernameLabel">Username: </label>
-                <input type="text" id="signupUsernameInput" />
-              </div>
+                            {/* Username input */}
+                            <div id="loginUsernameRow">
+                                <label id="loginUsernameLabel">
+                                    Username:
+                                </label>
 
-              <div id="signupEmailRow">
-                <label id="signupEmailLabel">Email: </label>
-                <input type="email" id="signupEmailInput" />
-              </div>
-              <div id="signupPasswordRow">
-                <label id="signupPasswordLabel">Password: </label>
-                <input type="password" id="signupPasswordInput" />
-              </div>
-            </form>
+                                <input
+                                    type="text"
+                                    id="loginUsernameInput"
 
-            <div id="signupButtonRow">
-              <button type="button" id="signupButton" onClick={handleSignin}>Button</button>
+                                    // Controlled input value
+                                    value={loginUsername}
+
+                                    // Update the username state whenever the user types
+                                    onChange={(e) =>
+                                        setLoginUsername(e.target.value)
+                                    }
+                                />
+                            </div>
+
+                            {/* Password input */}
+                            <div id="loginPasswordRow">
+                                <label id="loginPasswordLabel">
+                                    Password:
+                                </label>
+
+                                <input
+                                    type="password"
+                                    id="loginPasswordInput"
+
+                                    // Controlled input value
+                                    value={loginPassword}
+
+                                    // Update the password state whenever the user types
+                                    onChange={(e) =>
+                                        setLoginPassword(e.target.value)
+                                    }
+                                />
+                            </div>
+
+                            {/* Login button */}
+                            <div id="loginButtonRow">
+                                <button
+                                    type="button"
+
+                                    // Prevents form submission
+                                    id="loginButton"
+
+                                    // Calls handleLogin() when clicked
+                                    onClick={handleLogin}
+                                >
+                                    Button
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    {/* ---------------- Signup Section ---------------- */}
+                    <div className="gjs-grid-column" id="signupColumn">
+
+                        {/* Signup heading */}
+                        <div id="signupHeader">
+                            <b><u>Sign-in</u></b>
+                        </div>
+
+                        {/* Signup form */}
+                        <form method="get" id="signupForm">
+
+                            {/* Username input (currently uncontrolled) */}
+                            <div id="signupUsernameRow">
+                                <label id="signupUsernameLabel">
+                                    Username:
+                                </label>
+                                <input
+                                    type="text"
+                                    id="signupUsernameInput"
+                                />
+                            </div>
+
+                            {/* Email input (currently uncontrolled) */}
+                            <div id="signupEmailRow">
+                                <label id="signupEmailLabel">
+                                    Email:
+                                </label>
+                                <input
+                                    type="email"
+                                    id="signupEmailInput"
+                                />
+                            </div>
+
+                            {/* Password input (currently uncontrolled) */}
+                            <div id="signupPasswordRow">
+                                <label id="signupPasswordLabel">
+                                    Password:
+                                </label>
+                                <input
+                                    type="password"
+                                    id="signupPasswordInput"
+                                />
+                            </div>
+                        </form>
+
+                        {/* Signup button */}
+                        <div id="signupButtonRow">
+                            <button
+                                type="button"
+
+                                // Calls the placeholder signup function
+                                id="signupButton"
+                                onClick={handleSignin}
+                            >
+                                Button
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
             </div>
-          </div>
-
-        </div>
-      </div>
-    </>
-  );
+        </>
+    );
 }
