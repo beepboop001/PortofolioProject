@@ -1,6 +1,16 @@
 import './LoginSignup.css'
+import { useState } from "react";
+
 
 export default function LoginSignup() {
+	const [loginUsername, setLoginUsername] = useState("");
+	const [loginPassword, setLoginPassword] = useState("");
+
+	const handleLogin =()=>{console.log(loginUsername,loginPassword)};
+	const handleSignin=()=>{};
+
+
+
   return (
     <>
       <h1 id="welcomeTitle">Welcome to &lt;app&gt;</h1>
@@ -13,16 +23,24 @@ export default function LoginSignup() {
             <form method="get" id="loginForm">
               <div id="loginUsernameRow">
                 <label id="loginUsernameLabel">Username: </label>
-                <input type="text" id="loginUsernameInput" />
+                <input
+                	type="text"
+                	id="loginUsernameInput"
+                	value={loginUsername}
+                	onChange={(e) => setLoginUsername(e.target.value)} />
               </div>
 
               <div id="loginPasswordRow">
                 <label id="loginPasswordLabel">Password: </label>
-                <input type="email" id="loginPasswordInput" />
+                <input
+                	type="password"
+                	id="loginPasswordInput"
+                	value={loginPassword}
+                	onChange={(e) => setLoginPassword(e.target.value)} />
               </div>
 
               <div id="loginButtonRow">
-                <button type="button" id="loginButton">Button</button>
+                <button type="button" id="loginButton" onClick={handleLogin}>Button</button>
               </div>
             </form>
 
@@ -43,12 +61,12 @@ export default function LoginSignup() {
               </div>
               <div id="signupPasswordRow">
                 <label id="signupPasswordLabel">Password: </label>
-                <input type="email" id="signupPasswordInput" />
+                <input type="password" id="signupPasswordInput" />
               </div>
             </form>
 
             <div id="signupButtonRow">
-              <button type="button" id="signupButton">Button</button>
+              <button type="button" id="signupButton" onClick={handleSignin}>Button</button>
             </div>
           </div>
 
