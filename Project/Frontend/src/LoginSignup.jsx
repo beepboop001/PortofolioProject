@@ -26,11 +26,6 @@ export default function LoginSignup() {
               </div>
             </form>
 
-            <form method="get" id="loginExtraForm1">
-              <div id="loginExtraDiv1"></div>
-            </form>
-
-            <form method="get" id="loginExtraForm2"></form>
           </div>
 
           <div className="gjs-grid-column" id="signupColumn">
@@ -46,8 +41,10 @@ export default function LoginSignup() {
                 <label id="signupEmailLabel">Email: </label>
                 <input type="email" id="signupEmailInput" />
               </div>
-
-              <div id="signupExtraDiv"></div>
+              <div id="signupPasswordRow">
+                <label id="signupPasswordLabel">Password: </label>
+                <input type="email" id="signupPasswordInput" />
+              </div>
             </form>
 
             <div id="signupButtonRow">

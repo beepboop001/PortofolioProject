@@ -106,7 +106,7 @@ body { margin: 0; }
     text-align: center;
 }
 #signupUsernameRow {
-    padding: 30px;
+    padding: 20px;
 }
 
 #signupUsernameInput {
@@ -114,15 +114,23 @@ body { margin: 0; }
 }
 
 #signupEmailRow {
-    padding: 30px;
+    padding: 20px;
 }
 
 #signupEmailInput {
 width: 300px;
 }
 
+#signupPasswordRow {
+    padding: 20px;
+}
+
+#signupPasswordInput {
+width: 300px;
+}
+
 #signupButtonRow {
-    padding: 30px;
+    padding: 20px;
 }
 
 #signupButton {
