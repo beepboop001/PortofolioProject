@@ -18,7 +18,7 @@ A brief description of what this project does and who it's for
 - GrapesJS: JavaScript framework used to build custom drag-and-drop visual editors
 
 ## Documentation
-[Documentation](https://linktodocumentation)
+[Documentation](https://docs.google.com/document/d/1hQPbwDXZSIma1zg4PCdcZp3CVEymNRqWFxY38yaAtpc/edit?usp=sharing)
 
 ## Screenshots
 ![App Screenshot](https://dummyimage.com/468x300?text=App+Screenshot+Here)
