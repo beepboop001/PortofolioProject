@@ -6,22 +6,35 @@ import { useState } from "react";
 
 // Export this component so it can be used in other files
 export default function LoginSignup() {
-
-    // State variable for the username entered in the login form
+    // State variable for the username entered in the login
     const [loginUsername, setLoginUsername] = useState("");
 
     // State variable for the password entered in the login form
     const [loginPassword, setLoginPassword] = useState("");
 
     // Runs when the Login button is clicked
-    // Currently just prints the entered username and password to the console
-    const handleLogin = () => {
-        console.log(loginUsername, loginPassword);
+    // Sends the username and password to the Flask Backend.
+    const handleLogin = async () => {
+        try {
+            const res = await fetch("http://localhost:5000/login", {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({
+                    username: loginUsername,
+                    password: loginPassword,
+              }),
+        });
+        const data = await res.json();
+
     };
+
 
     // Placeholder function for the Sign-up button
     // This will eventually contain the sign-up logic
-    const handleSignin = () => {};
+    const handleSignin = () => {
+        console.log('hi')
+    };
+    loginUsername
 
     return (
         <>
@@ -43,7 +56,7 @@ export default function LoginSignup() {
                         </div>
 
                         {/* Login form */}
-                        <form method="get" id="loginForm">
+                       <div id="loginForm">
 
                             {/* Username input */}
                             <div id="loginUsernameRow">
@@ -87,7 +100,7 @@ export default function LoginSignup() {
                                     Button
                                 </button>
                             </div>
-                        </form>
+                        </div>
                     </div>
 
                     {/* ---------------- Signup Section ---------------- */}
@@ -99,7 +112,7 @@ export default function LoginSignup() {
                         </div>
 
                         {/* Signup form */}
-                        <form method="get" id="signupForm">
+                        <div id="signupForm">
 
                             {/* Username input (currently uncontrolled) */}
                             <div id="signupUsernameRow">
@@ -133,7 +146,7 @@ export default function LoginSignup() {
                                     id="signupPasswordInput"
                                 />
                             </div>
-                        </form>
+                        </div>
 
                         {/* Signup button */}
                         <div id="signupButtonRow">
