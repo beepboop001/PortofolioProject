@@ -1,23 +1,51 @@
 from flask import Flask, request, jsonify
 from flask_cors import CORS
-
-
+import os
+from flask_sqlalchemy import SQLAlchemy
 
 app = Flask(__name__)
 CORS(app)
 
+
+app.config["SQLALCHEMY_DATABASE_URI"] = "postgresql://beepboop:PortPass2016%7B%7D%40%7E@localhost:5432/app"
+app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
+
+db = SQLAlchemy(app)
+
+# Database model for users table
+class User(db.Model):
+    __tablename__ = "users"  # table name
+
+    uid = db.Column(db.Integer, primary_key=True)
+    username = db.Column(db.String(120), unique=True, nullable=False)
+    password = db.Column(db.String(120), nullable=False)
+
 # Define the /login route
-@app.route("/login", methods=["GET", "POST"])
+@app.route("/login", methods=["GET", "POST", "OPTIONS"])
 def login():
-    #confirm the frontend sends a GET request
+    if request.method == "OPTIONS":
+        return jsonify({"status": "OK"}), 200
+
     if request.method == "GET":
-        return "Login endpoint is alive"
+        return jsonify({"message": "Login endpoint is alive"}), 200
 
-    data = request.get_json()
+    data = request.get_json(silent=True)
+    if data is None:
+        return jsonify({"error": "Request must be JSON"}), 415
 
-    # check password and username are retrieved.
-    print("Received login:", data["username"], data["password"])
-    return jsonify({"message": "Login received", "data": data})
+    username = data.get("username")
+    password = data.get("password")
+
+    user = User.query.filter_by(username=username).first()
+
+    #checks if user exists.
+    if user is None:
+        return jsonify({"success": False, "message": "User not found"}), 404
+    #checks if user password matches db password.
+    if user.password != password:
+        return jsonify({"success": False, "message": "Incorrect password"}), 401
+
+    return jsonify({"success": True, "message": "Login successful"}), 200
 
 # Start the Flask development server
 if __name__ == "__main__":
