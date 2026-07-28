@@ -2,13 +2,23 @@ from flask import Flask, request, jsonify
 from flask_cors import CORS
 import os
 from flask_sqlalchemy import SQLAlchemy
+import psycopg2
+import socket
+from dotenv import load_dotenv
 
 app = Flask(__name__)
 CORS(app)
 
+load_dotenv()
 
-app.config["SQLALCHEMY_DATABASE_URI"] = "postgresql://beepboop:PortPass2016%7B%7D%40%7E@localhost:5432/app"
-app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
+app.config["SQLALCHEMY_DATABASE_URI"] = os.environ["CONNECTION_STRING"]
+
+app.config["SQLALCHEMY_ENGINE_OPTIONS"] = {
+    "connect_args": {
+        "sslmode": "require",
+    }
+}
+
 
 db = SQLAlchemy(app)
 
