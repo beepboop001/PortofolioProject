@@ -13,8 +13,10 @@ export default function LoginSignup() {
     const [loginPassword, setLoginPassword] = useState("");
 
     // Runs when the Login button is clicked
-    // Sends the username and password to the Flask Backend.
+    // Currently just prints the entered username and password to the console
     const handleLogin = async () => {
+        console.log("LOGIN CLICKED");
+
         try {
             const res = await fetch("http://localhost:5000/login", {
                   method: "POST",
@@ -24,8 +26,14 @@ export default function LoginSignup() {
                     password: loginPassword,
               }),
         });
-        const data = await res.json();
 
+        console.log("FETCH SENT", res);
+        const data = await res.json();
+        console.log("Flask response:", data);
+
+        } catch (err) {
+            console.log("FETCH ERROR:", err);
+        }
     };
 
 
