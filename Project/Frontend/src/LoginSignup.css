@@ -16,10 +16,6 @@ body { margin: 0; }
     min-height: auto;
     padding: 10px 0;
 }
-#Title{
-  text-align:center;
-  padding-top: 30px;
-}
 
 #authContainer {
   display: flex;
@@ -36,6 +32,7 @@ body { margin: 0; }
 
 #authContainer .gjs-grid-column {
   flex: 0 1 auto;
+  x-blend-mode: multiply;
 }
 
 #authGrid {
@@ -47,83 +44,21 @@ body { margin: 0; }
     margin-left: 50px;
 }
 
-
-
-/*Log in form*/
-
-#loginColumn {
-    padding-right: 20px;
-    mix-blend-mode: multiply;
+.Buttons{
+  width: 95%;
 }
-
-
-#loginForm {
-    padding: 0;
-    margin: 0;
-}
-
-#loginHeader {
-    padding: 10px;
-    text-align: center;
-    font-size: 40px;
-}
-
-#loginPasswordRow {
-    padding: 30px;
-}
-
 
 .Inputs {
   width: 95%;
 }
-
-#loginUsernameRow {
-    padding: 30px;
+.Rows{
+ padding: 5%;
 }
 
-
-#loginButtonRow {
-    padding: 30px;
-}
-
-#loginButton {
-  width: 300px;
-}
-
-/*Sign in form*/
-
-#signupColumn {
-    padding-left: 20px;
-    mix-blend-mode: multiply;
-}
-
-#signupHeader {
-    padding: 10px;
-    font-size: 40px;
-    text-align: center;
-}
-#signupUsernameRow {
-    padding: 20px;
-}
-
-#signupEmailRow {
-    padding: 20px;
-}
-
-#signupPasswordRow {
-    padding: 20px;
-}
-
-#signupPasswordInput {
-width: 300px;
-}
-
-#signupButtonRow {
-    padding: 20px;
-}
-
-#signupButton {
-    width: 300px;
+.Headers{
+  padding: 10%;
+  font-size: 200%;
+  text-align: center;
 }
 
 @media (max-width:992px) {
@@ -131,4 +66,3 @@ width: 300px;
         flex-direction: column;
     }
 }
-

@@ -56,25 +56,24 @@ export default function LoginSignup() {
                 <div className="gjs-grid-row" id="authGrid">
 
                     {/* ---------------- Login Section ---------------- */}
-                    <div className="gjs-grid-column" id="loginColumn">
+                    <div className="gjs-grid-column">
 
                         {/* Login heading */}
-                        <div id="loginHeader">
-                            <b><u id="loginHeaderText">Log-in</u></b>
+                        <div className="Headers">
+                            <b><u>Log-in</u></b>
                         </div>
 
                         {/* Login form */}
-                       <div id="loginForm">
-
+                       <div>
                             {/* Username input */}
-                            <div id="loginUsernameRow">
+                            <div className ="Rows">
                                 <label id="loginUsernameLabel">
                                     Username:
                                 </label>
 
                                 <input
                                     type="text"
-                                    className='Inputs'
+                                    className="Inputs"
                                     value={loginUsername}
                                     onChange={(e) =>
                                         setLoginUsername(e.target.value)
@@ -83,7 +82,7 @@ export default function LoginSignup() {
                             </div>
 
                             {/* Password input */}
-                            <div id="loginPasswordRow">
+                            <div className ="Rows">
                                 <label id="loginPasswordLabel">
                                     Password:
                                 </label>
@@ -99,10 +98,10 @@ export default function LoginSignup() {
                             </div>
 
                             {/* Login button */}
-                            <div id="loginButtonRow">
+                            <div className ="Rows">
                                 <button
                                     type="button"
-                                    id="loginButton"
+                                    className="Buttons"
                                     onClick={handleLogin}
                                 >
                                     Button
@@ -112,18 +111,18 @@ export default function LoginSignup() {
                     </div>
 
                     {/* ---------------- Signup Section ---------------- */}
-                    <div className="gjs-grid-column" id="signupColumn">
+                    <div className="gjs-grid-column">
 
                         {/* Signup heading */}
-                        <div id="signupHeader">
+                        <div className="Headers">
                             <b><u>Sign-in</u></b>
                         </div>
 
-                        {/* Signup form */}
-                        <div id="signupForm">
 
+                        {/* Signup form */}
+                        <div>
                             {/* Username input (currently uncontrolled) */}
-                            <div id="signupUsernameRow">
+                            <div className ="Rows">
                                 <label id="signupUsernameLabel">
                                     Username:
                                 </label>
@@ -134,7 +133,7 @@ export default function LoginSignup() {
                             </div>
 
                             {/* Email input (currently uncontrolled) */}
-                            <div id="signupEmailRow">
+                            <div className ="Rows">
                                 <label id="signupEmailLabel">
                                     Email:
                                 </label>
@@ -145,7 +144,7 @@ export default function LoginSignup() {
                             </div>
 
                             {/* Password input (currently uncontrolled) */}
-                            <div id="signupPasswordRow">
+                            <div className ="Rows">
                                 <label id="signupPasswordLabel">
                                     Password:
                                 </label>
@@ -157,10 +156,10 @@ export default function LoginSignup() {
                         </div>
 
                         {/* Signup button */}
-                        <div id="signupButtonRow">
+                        <div className ="Rows">
                             <button
                                 type="button"
-                                id="signupButton"
+                                className="Buttons"
                                 onClick={handleSignin}
                             >
                                 Button

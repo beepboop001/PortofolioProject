@@ -1,0 +1,20 @@
+App	App.jsx	/^export default function App() {$/;"	f
+loginUsername	LoginSignup.jsx	/^                                    value={loginUsername}$/;"	M	class:LoginSignup.value
+loginPassword	LoginSignup.jsx	/^                                    value={loginPassword}$/;"	M	class:LoginSignup.value
+handleLogin	LoginSignup.jsx	/^                                    onClick={handleLogin}$/;"	M	class:LoginSignup.onClick
+handleSignin	LoginSignup.jsx	/^                                onClick={handleSignin}$/;"	M	class:LoginSignup.onClick
+LoginSignup	LoginSignup.jsx	/^export default function LoginSignup() {$/;"	f
+*	LoginSignup.css	/^* { box-sizing: border-box; }$/;"	s
+body	LoginSignup.css	/^body { margin: 0; }$/;"	s
+#welcomeTitle	LoginSignup.css	/^#welcomeTitle { text-align: center; }$/;"	i
+.gjs-grid-column	LoginSignup.css	/^.gjs-grid-column {$/;"	c
+.gjs-grid-row	LoginSignup.css	/^.gjs-grid-row {$/;"	c
+#authContainer	LoginSignup.css	/^#authContainer {$/;"	i
+#authContainer .gjs-grid-row	LoginSignup.css	/^#authContainer .gjs-grid-row {$/;"	c
+#authContainer .gjs-grid-column	LoginSignup.css	/^#authContainer .gjs-grid-column {$/;"	c
+#authGrid	LoginSignup.css	/^#authGrid {$/;"	i
+.Buttons	LoginSignup.css	/^.Buttons{$/;"	c
+.Inputs	LoginSignup.css	/^.Inputs {$/;"	c
+.Rows	LoginSignup.css	/^.Rows{$/;"	c
+.Headers	LoginSignup.css	/^.Headers{$/;"	c
+.gjs-grid-row	LoginSignup.css	/^    .gjs-grid-row {$/;"	c
