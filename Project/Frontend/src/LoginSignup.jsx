@@ -74,7 +74,7 @@ export default function LoginSignup() {
 
                                 <input
                                     type="text"
-                                    id="loginUsernameInput"
+                                    className='Inputs'
                                     value={loginUsername}
                                     onChange={(e) =>
                                         setLoginUsername(e.target.value)
@@ -90,7 +90,7 @@ export default function LoginSignup() {
 
                                 <input
                                     type="password"
-                                    id="loginPasswordInput"
+                                    className='Inputs'
                                     value={loginPassword}
                                     onChange={(e) =>
                                         setLoginPassword(e.target.value)
@@ -129,7 +129,7 @@ export default function LoginSignup() {
                                 </label>
                                 <input
                                     type="text"
-                                    id="signupUsernameInput"
+                                    className='Inputs'
                                 />
                             </div>
 
@@ -140,7 +140,7 @@ export default function LoginSignup() {
                                 </label>
                                 <input
                                     type="email"
-                                    id="signupEmailInput"
+                                    className='Inputs'
                                 />
                             </div>
 
@@ -151,7 +151,7 @@ export default function LoginSignup() {
                                 </label>
                                 <input
                                     type="password"
-                                    id="signupPasswordInput"
+                                    className='Inputs'
                                 />
                             </div>
                         </div>

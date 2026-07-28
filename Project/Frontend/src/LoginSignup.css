@@ -73,17 +73,14 @@ body { margin: 0; }
 }
 
 
-#loginPasswordInput {
-  width: 300px;
+.Inputs {
+  width: 95%;
 }
 
 #loginUsernameRow {
     padding: 30px;
 }
 
-#loginUsernameInput {
-  width: 300px;
-}
 
 #loginButtonRow {
     padding: 30px;
@@ -109,16 +106,8 @@ body { margin: 0; }
     padding: 20px;
 }
 
-#signupUsernameInput {
-  width: 300px;
-}
-
 #signupEmailRow {
     padding: 20px;
-}
-
-#signupEmailInput {
-width: 300px;
 }
 
 #signupPasswordRow {
