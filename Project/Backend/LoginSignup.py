@@ -35,9 +35,11 @@ class User(db.Model):
 @app.route("/login", methods=["GET", "POST", "OPTIONS"])
 def login():
 
+    # Handles CORS preflight request.
     if request.method == "OPTIONS":
         return jsonify({"status": "OK"}), 200
 
+    # parse incoming request if empty return error
     data = request.get_json(silent=True)
     if data is None:
         return jsonify({"error": "Request must be JSON"}), 415
@@ -61,9 +63,11 @@ def login():
 @app.route("/signin", methods=["GET", "POST", "OPTIONS"])
 def signin():
 
+    # Handles CORS preflight request.
     if request.method == "OPTIONS":
         return jsonify({"status": "OK"}), 200
 
+    # parse incoming request if empty return error
     data = request.get_json(silent=True)
     if data is None:
         return jsonify({"error": "Request must be JSON"}), 415
