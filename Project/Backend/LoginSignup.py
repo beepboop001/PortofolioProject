@@ -33,6 +33,7 @@ class User(db.Model):
 # Define the /login route
 @app.route("/login", methods=["GET", "POST", "OPTIONS"])
 def login():
+    #Error/maintenance logs
     if request.method == "OPTIONS":
         return jsonify({"status": "OK"}), 200
 
@@ -43,6 +44,7 @@ def login():
     if data is None:
         return jsonify({"error": "Request must be JSON"}), 415
 
+    #set username and password from JSON
     username = data.get("username")
     password = data.get("password")
 
@@ -56,6 +58,34 @@ def login():
         return jsonify({"success": False, "message": "Incorrect password"}), 401
 
     return jsonify({"success": True, "message": "Login successful"}), 200
+
+@app.route("/signin", methods=["GET", "POST", "OPTIONS"])
+def signin():
+    if request.method == "OPTIONS":
+        return jsonify({"status": "OK"}), 200
+
+    if request.method == "GET":
+        return jsonify({"message": "Signin endpoint is alive"}), 200
+
+    data = request.get_json(silent=True)
+
+    if data is None:
+        return jsonify({"error": "Request must be JSON"}), 415
+    #set username and password from JSON
+    username = data.get("username")
+    password = data.get("password")
+
+    # Check if user already exists
+    existing_user = User.query.filter_by(username=username).first()
+    if existing_user is not None:
+        return jsonify({"success": False, "message": "User already exists"}), 409
+
+    # Create new user
+    new_user = User(username=username, password=password)
+    db.session.add(new_user)
+    db.session.commit()
+
+    return jsonify({"success": True, "message": "User created"}), 201
 
 # Start the Flask development server
 if __name__ == "__main__":
