@@ -22,6 +22,7 @@ app.config["SQLALCHEMY_ENGINE_OPTIONS"] = {
 
 db = SQLAlchemy(app)
 
+
 # Database model for users table
 class User(db.Model):
     __tablename__ = "users"  # table name
@@ -33,12 +34,9 @@ class User(db.Model):
 # Define the /login route
 @app.route("/login", methods=["GET", "POST", "OPTIONS"])
 def login():
-    #Error/maintenance logs
+
     if request.method == "OPTIONS":
         return jsonify({"status": "OK"}), 200
-
-    if request.method == "GET":
-        return jsonify({"message": "Login endpoint is alive"}), 200
 
     data = request.get_json(silent=True)
     if data is None:
@@ -59,18 +57,17 @@ def login():
 
     return jsonify({"success": True, "message": "Login successful"}), 200
 
+
 @app.route("/signin", methods=["GET", "POST", "OPTIONS"])
 def signin():
+
     if request.method == "OPTIONS":
         return jsonify({"status": "OK"}), 200
 
-    if request.method == "GET":
-        return jsonify({"message": "Signin endpoint is alive"}), 200
-
     data = request.get_json(silent=True)
-
     if data is None:
         return jsonify({"error": "Request must be JSON"}), 415
+
     #set username and password from JSON
     username = data.get("username")
     password = data.get("password")
