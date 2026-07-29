@@ -6,22 +6,17 @@ import { useState } from "react";
 
 // Export this component so it can be used in other files
 export default function LoginSignup() {
-    // State variable for the username entered in the login
+    // Store & display the username & password entered in both forms
     const [loginUsername, setLoginUsername] = useState("");
-
-    // State variable for the password entered in the login form
     const [loginPassword, setLoginPassword] = useState("");
-
-    // State variable for the username entered in the signin form
     const [signinUsername, setSigninUsername] = useState("");
-
-    // State variable for the password entered in the signin form
     const [signinPassword, setSigninPassword] = useState("");
 
     // Runs when the Login button is clicked
-    // Currently just prints the entered username and password to the console
+    // sends the username and password to backend for authentication
     const handleLogin = async () => {
         console.log("LOGIN CLICKED");
+
 
         try {
             const res = await fetch("http://localhost:5000/login", {
@@ -43,8 +38,8 @@ export default function LoginSignup() {
     };
 
 
-    // Placeholder function for the Sign-up button
-    // This will eventually contain the sign-up logic
+    // runs when Signin button is clicked
+    // sends username and password to backend to create new user
     const handleSignin = async () => {
         try {
             const res = await fetch("http://localhost:5000/signin", {
