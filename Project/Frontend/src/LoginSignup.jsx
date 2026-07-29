@@ -12,6 +12,12 @@ export default function LoginSignup() {
     // State variable for the password entered in the login form
     const [loginPassword, setLoginPassword] = useState("");
 
+    // State variable for the username entered in the signin form
+    const [signinUsername, setSigninUsername] = useState("");
+
+    // State variable for the password entered in the signin form
+    const [signinPassword, setSigninPassword] = useState("");
+
     // Runs when the Login button is clicked
     // Currently just prints the entered username and password to the console
     const handleLogin = async () => {
@@ -39,10 +45,23 @@ export default function LoginSignup() {
 
     // Placeholder function for the Sign-up button
     // This will eventually contain the sign-up logic
-    const handleSignin = () => {
-        console.log('hi')
+    const handleSignin = async () => {
+        try {
+            const res = await fetch("http://localhost:5000/signin", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    username: signinUsername,
+                    password: signinPassword,
+                }),
+            });
+
+            const data = await res.json();
+            console.log("Signup response:", data);
+        } catch (err) {
+            console.log("Signup error:", err);
+        }
     };
-    loginUsername
 
     return (
         <>
@@ -89,7 +108,7 @@ export default function LoginSignup() {
 
                                 <input
                                     type="password"
-                                    className='Inputs'
+                                    className="Inputs"
                                     value={loginPassword}
                                     onChange={(e) =>
                                         setLoginPassword(e.target.value)
@@ -128,7 +147,10 @@ export default function LoginSignup() {
                                 </label>
                                 <input
                                     type="text"
-                                    className='Inputs'
+                                    className="Inputs"
+                                    value={signinUsername}
+                                    onChange={(e) =>
+                                        setSigninUsername(e.target.value)}
                                 />
                             </div>
 
@@ -151,6 +173,9 @@ export default function LoginSignup() {
                                 <input
                                     type="password"
                                     className='Inputs'
+                                    value={signinPassword}
+                                    onChange={(e) =>
+                                        setSigninPassword(e.target.value)}
                                 />
                             </div>
                         </div>
