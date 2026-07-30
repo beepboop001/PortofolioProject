@@ -33,7 +33,7 @@ class User(db.Model):
     email = db.Column(db.String(120), nullable=False)
 
 # Define the /login route
-@app.route("/login", methods=["GET", "POST", "OPTIONS"])
+@app.route("/login", methods=["POST", "OPTIONS"])
 def login():
 
     # Handles CORS preflight request.
@@ -61,7 +61,7 @@ def login():
     return jsonify({"success": True, "message": "Login successful"}), 200
 
 
-@app.route("/signin", methods=["GET", "POST", "OPTIONS"])
+@app.route("/signin", methods=["POST", "OPTIONS"])
 def signin():
 
     # Handles CORS preflight request.
