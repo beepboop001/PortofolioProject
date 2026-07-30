@@ -30,6 +30,7 @@ class User(db.Model):
     uid = db.Column(db.Integer, primary_key=True)
     username = db.Column(db.String(120), unique=True, nullable=False)
     password = db.Column(db.String(120), nullable=False)
+    email = db.Column(db.String(120), nullable=False)
 
 # Define the /login route
 @app.route("/login", methods=["GET", "POST", "OPTIONS"])
@@ -75,6 +76,7 @@ def signin():
     #set username and password from JSON
     username = data.get("username")
     password = data.get("password")
+    email = data.get("email")
 
     # Check if user already exists
     existing_user = User.query.filter_by(username=username).first()
@@ -82,7 +84,7 @@ def signin():
         return jsonify({"success": False, "message": "User already exists"}), 409
 
     # Create new user
-    new_user = User(username=username, password=password)
+    new_user = User(username=username, password=password, email=email)
     db.session.add(new_user)
     db.session.commit()
 
