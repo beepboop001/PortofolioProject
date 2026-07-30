@@ -11,11 +11,12 @@ export default function LoginSignup() {
 
     const navigate = useNavigate();
 
-    // Store & display the username & password entered in both forms
+    // Store the email, username & password entered in both forms
     const [loginUsername, setLoginUsername] = useState("");
     const [loginPassword, setLoginPassword] = useState("");
     const [signinUsername, setSigninUsername] = useState("");
     const [signinPassword, setSigninPassword] = useState("");
+    const [signinEmail, setSigninEmail] = useState("");
 
     // Runs when the Login button is clicked
     // sends the username and password to backend for authentication
@@ -58,6 +59,7 @@ export default function LoginSignup() {
                 body: JSON.stringify({
                     username: signinUsername,
                     password: signinPassword,
+                    email: signinEmail
                 }),
             });
 
@@ -171,6 +173,9 @@ export default function LoginSignup() {
                                 <input
                                     type="email"
                                     className='Inputs'
+                                    value={signinEmail}
+                                    onChange={(e) =>
+                                        setSigninEmail(e.target.value)}
                                 />
                             </div>
 
