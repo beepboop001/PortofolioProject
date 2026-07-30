@@ -4,7 +4,11 @@ import os
 from flask_sqlalchemy import SQLAlchemy
 import psycopg2
 import socket
+import pyotp
+import time
 from dotenv import load_dotenv
+from flask import send_file
+from flask_cors import cross_origin
 
 app = Flask(__name__)
 CORS(app)
@@ -31,6 +35,7 @@ class User(db.Model):
     username = db.Column(db.String(120), unique=True, nullable=False)
     password = db.Column(db.String(120), nullable=False)
     email = db.Column(db.String(120), nullable=False)
+    OTP = db.Column(db.String(32), nullable=True)
 
 # Define the /login route
 @app.route("/login", methods=["POST", "OPTIONS"])
@@ -48,6 +53,7 @@ def login():
     #set username and password from JSON
     username = data.get("username")
     password = data.get("password")
+    otp = data.get("otp")
 
     user = User.query.filter_by(username=username).first()
 
@@ -57,6 +63,11 @@ def login():
     #checks if user password matches db password.
     if user.password != password:
         return jsonify({"success": False, "message": "Incorrect password"}), 401
+
+    # TOTP verification
+    totp = pyotp.TOTP(user.OTP)
+    if not totp.verify(otp):
+        return jsonify({"success": False, "message": "Invalid OTP"}), 401
 
     return jsonify({"success": True, "message": "Login successful"}), 200
 
@@ -84,11 +95,36 @@ def signin():
         return jsonify({"success": False, "message": "User already exists"}), 409
 
     # Create new user
-    new_user = User(username=username, password=password, email=email)
+    new_user = User(
+        username=username,
+        password=password,
+        email=email,
+        OTP=pyotp.random_base32()
+    )
+
     db.session.add(new_user)
     db.session.commit()
 
-    return jsonify({"success": True, "message": "User created"}), 201
+    return jsonify({"success": True, "message": "User created", "username": username}), 201
+
+@app.route("/totp-qr/<username>")
+@cross_origin()
+def totp_qr(username):
+    user = User.query.filter_by(username=username).first()
+    if not user:
+        return "User not found", 404
+
+    totp = pyotp.TOTP(user.OTP)
+    uri = totp.provisioning_uri(name=user.email, issuer_name="MyFlaskApp")
+
+    import qrcode
+    import io
+    img = qrcode.make(uri)
+    buf = io.BytesIO()
+    img.save(buf)
+    buf.seek(0)
+
+    return send_file(buf, mimetype="image/png")
 
 # Start the Flask development server
 if __name__ == "__main__":
