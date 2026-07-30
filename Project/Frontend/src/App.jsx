@@ -1,11 +1,12 @@
 import { useState } from 'react';
+import { Routes, Route } from "react-router-dom";
 import StudioEditor from '@grapesjs/studio-sdk/react';
 import '@grapesjs/studio-sdk/style';
 import LoginSignup from './LoginSignup.jsx';
+import Home from './Home.jsx';
 
 export default function App() {
   const [showBuilder, setShowBuilder] = useState(false);
-
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', height: '100dvh' }}>
@@ -16,9 +17,15 @@ export default function App() {
         {showBuilder ? 'Show Login Page' : 'Show UI Builder'}
       </button>
 
-      {/* Conditional rendering */}
-      {!showBuilder && <LoginSignup />}
+      {/* Routing */}
+      {!showBuilder && (
+        <Routes>
+          <Route path="/" element={<LoginSignup />} />
+          <Route path="/home" element={<Home />} />
+        </Routes>
+      )}
 
+    {/* Grapesjs editor */}
       {showBuilder && (
         <StudioEditor
           style={{ flexGrow: 1 }}
@@ -42,4 +49,3 @@ export default function App() {
     </div>
   );
 }
-

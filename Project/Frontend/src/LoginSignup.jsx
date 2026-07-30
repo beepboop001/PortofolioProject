@@ -1,11 +1,16 @@
 // Import the stylesheet for this page
 import './LoginSignup.css';
+import { useNavigate } from "react-router-dom";
+
 
 // Import React's useState hook for storing component state
 import { useState } from "react";
 
 // Export this component so it can be used in other files
 export default function LoginSignup() {
+
+    const navigate = useNavigate();
+
     // Store & display the username & password entered in both forms
     const [loginUsername, setLoginUsername] = useState("");
     const [loginPassword, setLoginPassword] = useState("");
@@ -31,6 +36,11 @@ export default function LoginSignup() {
         console.log("FETCH SENT", res);
         const data = await res.json();
         console.log("Flask response:", data);
+        //if login succceeds redirect to home page
+        if (data.success) {
+            navigate("/home");
+        }
+
 
         } catch (err) {
             console.log("FETCH ERROR:", err);
@@ -53,6 +63,10 @@ export default function LoginSignup() {
 
             const data = await res.json();
             console.log("Signup response:", data);
+            // if signup succeeds redirect to home
+            if (data.success) {
+                navigate("/home");
+            }
         } catch (err) {
             console.log("Signup error:", err);
         }
