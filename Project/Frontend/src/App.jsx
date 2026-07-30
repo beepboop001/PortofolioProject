@@ -4,6 +4,7 @@ import StudioEditor from '@grapesjs/studio-sdk/react';
 import '@grapesjs/studio-sdk/style';
 import LoginSignup from './LoginSignup.jsx';
 import Home from './Home.jsx';
+import QRScreen from './Qr.jsx'
 
 export default function App() {
   const [showBuilder, setShowBuilder] = useState(false);
@@ -22,6 +23,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<LoginSignup />} />
           <Route path="/home" element={<Home />} />
+          <Route path="/qr" element={<QRScreen />} />
         </Routes>
       )}
 

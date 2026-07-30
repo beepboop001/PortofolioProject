@@ -17,6 +17,9 @@ export default function LoginSignup() {
     const [signinUsername, setSigninUsername] = useState("");
     const [signinPassword, setSigninPassword] = useState("");
     const [signinEmail, setSigninEmail] = useState("");
+    const [OTP, setOTP] = useState("");
+    const username = localStorage.getItem("username");
+
 
     // Runs when the Login button is clicked
     // sends the username and password to backend for authentication
@@ -31,6 +34,7 @@ export default function LoginSignup() {
                   body: JSON.stringify({
                     username: loginUsername,
                     password: loginPassword,
+                    otp: OTP
               }),
         });
 
@@ -67,7 +71,8 @@ export default function LoginSignup() {
             console.log("Signup response:", data);
             // if signup succeeds redirect to home
             if (data.success) {
-                navigate("/home");
+                localStorage.setItem("username", signinUsername);
+                navigate("/qr");
             }
         } catch (err) {
             console.log("Signup error:", err);
@@ -123,6 +128,17 @@ export default function LoginSignup() {
                                     value={loginPassword}
                                     onChange={(e) =>
                                         setLoginPassword(e.target.value)
+                                    }
+                                />
+                            </div>
+                            <div className = "Rows">
+                                <label>OTP: </label>
+                                <input
+                                    type="OTP"
+                                    className="Inputs"
+                                    value={OTP}
+                                    onChange={(e) =>
+                                        setOTP(e.target.value)
                                     }
                                 />
                             </div>
