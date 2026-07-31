@@ -43,6 +43,7 @@ export default function LoginSignup() {
         console.log("Flask response:", data);
         //if login succceeds redirect to home page
         if (data.success) {
+            localStorage.removeItem("firstTime");
             navigate("/home");
         }
 
@@ -57,6 +58,7 @@ export default function LoginSignup() {
     // sends username and password to backend to create new user
     const handleSignin = async () => {
         try {
+
             const res = await fetch("http://localhost:5000/signin", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
@@ -69,10 +71,14 @@ export default function LoginSignup() {
 
             const data = await res.json();
             console.log("Signup response:", data);
-            // if signup succeeds redirect to home
+
+            // if signup succeeds redirect to home page
             if (data.success) {
+                //set username to generate qr code
                 localStorage.setItem("username", signinUsername);
-                navigate("/qr");
+                //tell home page to show qr only to new users
+                localStorage.setItem("firstTime", "true");
+                navigate("/home");
             }
         } catch (err) {
             console.log("Signup error:", err);
