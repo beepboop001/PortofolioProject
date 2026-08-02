@@ -1,5 +1,6 @@
 // Import the stylesheet for this page
 import './LoginSignup.css';
+import './Navbar.jsx';
 import { useNavigate } from "react-router-dom";
 
 
@@ -20,7 +21,6 @@ export default function LoginSignup() {
     const [OTP, setOTP] = useState("");
     const username = localStorage.getItem("username");
 
-
     // Runs when the Login button is clicked
     // sends the username and password to backend for authentication
     const handleLogin = async () => {
@@ -29,23 +29,23 @@ export default function LoginSignup() {
 
         try {
             const res = await fetch("http://localhost:5000/login", {
-                  method: "POST",
-                  headers: { "Content-Type": "application/json" },
-                  body: JSON.stringify({
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
                     username: loginUsername,
                     password: loginPassword,
                     otp: OTP
-              }),
-        });
+                }),
+            });
 
-        console.log("FETCH SENT", res);
-        const data = await res.json();
-        console.log("Flask response:", data);
-        //if login succceeds redirect to home page
-        if (data.success) {
-            localStorage.removeItem("firstTime");
-            navigate("/home");
-        }
+            console.log("FETCH SENT", res);
+            const data = await res.json();
+            console.log("Flask response:", data);
+            //if login succceeds redirect to home page
+            if (data.success) {
+                localStorage.removeItem("firstTime");
+                navigate("/home");
+            }
 
 
         } catch (err) {
@@ -89,7 +89,6 @@ export default function LoginSignup() {
         <>
             {/* Main page heading */}
             <h1 id="welcomeTitle">Welcome to &lt;app&gt;</h1>
-
             {/* Container for both login and signup sections */}
             <div id="authContainer">
 
@@ -105,9 +104,9 @@ export default function LoginSignup() {
                         </div>
 
                         {/* Login form */}
-                       <div>
+                        <div>
                             {/* Username input */}
-                            <div className ="Rows">
+                            <div className="Rows">
                                 <label id="loginUsernameLabel">
                                     Username:
                                 </label>
@@ -123,7 +122,7 @@ export default function LoginSignup() {
                             </div>
 
                             {/* Password input */}
-                            <div className ="Rows">
+                            <div className="Rows">
                                 <label id="loginPasswordLabel">
                                     Password:
                                 </label>
@@ -137,7 +136,7 @@ export default function LoginSignup() {
                                     }
                                 />
                             </div>
-                            <div className = "Rows">
+                            <div className="Rows">
                                 <label>OTP: </label>
                                 <input
                                     type="OTP"
@@ -150,7 +149,7 @@ export default function LoginSignup() {
                             </div>
 
                             {/* Login button */}
-                            <div className ="Rows">
+                            <div className="Rows">
                                 <button
                                     type="button"
                                     className="Buttons"
@@ -174,7 +173,7 @@ export default function LoginSignup() {
                         {/* Signup form */}
                         <div>
                             {/* Username input (currently uncontrolled) */}
-                            <div className ="Rows">
+                            <div className="Rows">
                                 <label id="signupUsernameLabel">
                                     Username:
                                 </label>
@@ -188,7 +187,7 @@ export default function LoginSignup() {
                             </div>
 
                             {/* Email input (currently uncontrolled) */}
-                            <div className ="Rows">
+                            <div className="Rows">
                                 <label id="signupEmailLabel">
                                     Email:
                                 </label>
@@ -202,7 +201,7 @@ export default function LoginSignup() {
                             </div>
 
                             {/* Password input (currently uncontrolled) */}
-                            <div className ="Rows">
+                            <div className="Rows">
                                 <label id="signupPasswordLabel">
                                     Password:
                                 </label>
@@ -217,7 +216,7 @@ export default function LoginSignup() {
                         </div>
 
                         {/* Signup button */}
-                        <div className ="Rows">
+                        <div className="Rows">
                             <button
                                 type="button"
                                 className="Buttons"
